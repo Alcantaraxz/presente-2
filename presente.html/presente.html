@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para você 💜</title>
+    <style>
+        :root {
+            --primary-purple: #6b21a8; 
+            --light-purple: #c084fc;   
+            --bg-color: #2e1065;      
+            --paper: #ffffff;
+        }
+
+        /* Scroll desativado por padrão */
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: var(--bg-color);
+            margin: 0;
+            overflow: hidden; 
+            font-family: sans-serif;
+            background-image: 
+                radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 40px),
+                radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 30px);
+            background-size: 550px 550px, 350px 350px;
+            animation: stars 30s linear infinite;
+        }
+
+        /* Classe para habilitar o scroll via JavaScript */
+        body.allow-scroll {
+            overflow-y: auto;
+            height: auto;
+            min-height: 180vh; /* Espaço extra para rolar após o zoom */
+            padding: 100px 0;
+        }
+
+        @keyframes stars {
+            from { background-position: 0 0; }
+            to { background-position: 550px 1100px; }
+        }
+
+        .envelope-wrapper {
+            position: relative;
+            cursor: pointer;
+            transition: margin 0.5s;
+        }
+
+        /* Move o envelope um pouco para baixo ao abrir para dar espaço ao zoom */
+        .envelope-wrapper.open {
+            margin-top: 300px;
+        }
+
+        .envelope {
+            position: relative;
+            width: 300px;
+            height: 200px;
+            background-color: var(--light-purple);
+            border-radius: 0 0 5px 5px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+            z-index: 10;
+        }
+
+        .envelope::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            z-index: 14;
+            border-top: 115px solid var(--primary-purple);
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            transform-origin: top;
+            transition: transform 0.5s 0.3s;
+        }
+
+        .envelope::after {
+            content: "";
+            position: absolute;
+            z-index: 13;
+            border-top: 100px solid transparent;
+            border-right: 150px solid #a855f7;
+            border-bottom: 100px solid #a855f7;
+            border-left: 150px solid #9333ea;
+            border-radius: 0 0 5px 5px;
+        }
+
+        .letter {
+            position: absolute;
+            bottom: 5px;
+            left: 10px;
+            width: 280px;
+            height: 180px;
+            background: var(--paper);
+            z-index: 12;
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            border-radius: 5px;
+            border: 2px solid var(--light-purple);
+        }
+
+        .letter img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* --- ESTADO ABERTO --- */
+        .envelope-wrapper.open .envelope::before {
+            transform: rotateX(180deg);
+            z-index: 11;
+        }
+
+        .envelope-wrapper.open .letter {
+            transform: translateY(-180px) scale(2.8);
+            z-index: 20;
+            box-shadow: 0 10px 50px rgba(0,0,0,0.6);
+        }
+
+        .sticker {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 40px;
+            height: 40px;
+            background: #faf5ff;
+            z-index: 15;
+            transform: translate(-50%, -20%);
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+            transition: opacity 0.3s;
+        }
+
+        .envelope-wrapper.open .sticker {
+            opacity: 0;
+        }
+
+        .star-decor {
+            position: absolute;
+            color: var(--light-purple);
+            font-size: 24px;
+            z-index: 1;
+            animation: twinkle 2s infinite alternate;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="star-decor" style="top: 10%; left: 10%;">✦</div>
+    <div class="star-decor" style="top: 20%; right: 15%; animation-delay: 0.5s;">★</div>
+    <div class="star-decor" style="bottom: 10%; left: 20%; animation-delay: 1s;">✦</div>
+
+    <div class="envelope-wrapper" id="envelope">
+        <div class="envelope">
+            <div class="letter">
+                <img src="carta.jpg" alt="Surpresa">
+            </div>
+        </div>
+        <div class="sticker"></div>
+    </div>
+
+    <script>
+        const envelope = document.getElementById('envelope');
+        const body = document.body;
+
+        envelope.addEventListener('click', () => {
+            envelope.classList.toggle('open');
+            
+            // Habilita o scroll apenas se a carta estiver aberta
+            if (envelope.classList.contains('open')) {
+                body.classList.add('allow-scroll');
+            } else {
+                body.classList.remove('allow-scroll');
+                window.scrollTo(0, 0); // Volta pro topo se fechar
+            }
+        });
+    </script>
+
+</body>
+</html>
